@@ -33,3 +33,23 @@ ALTER TABLE meeting
 INSERT INTO "public"."meeting"("id", "name", "start_time", "duration", "owner") VALUES(2, 'other meeting', 'now()', 15, 1) RETURNING "id", "name", "start_time", "duration", "owner";
 INSERT INTO "public"."meeting"("id", "name", "start_time", "duration", "owner") VALUES(3, '3rd meeting', 'now()', 60, 1) RETURNING "id", "name", "start_time", "duration", "owner";
 ```
+
+5.
+```
+CREATE TABLE meeting_participants(
+ meeting_id integer NOT NULL,
+ person_id integer NOT NULL,
+ PRIMARY KEY (meeting_id, person_id),
+ CONSTRAINT meeting_id_fkey FOREIGN KEY (meeting_id)
+      REFERENCES meeting (id)
+      ON UPDATE NO ACTION ON DELETE NO ACTION,
+  CONSTRAINT person_id_fkey FOREIGN KEY (person_id)
+      REFERENCES person (id)
+      ON UPDATE NO ACTION ON DELETE NO ACTION
+);
+```
+
+6.
+```
+INSERT INTO "public"."meeting_participants"("meeting_id", "person_id") VALUES(3, 2) RETURNING "meeting_id", "person_id";
+```
